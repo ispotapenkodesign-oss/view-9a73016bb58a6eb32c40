@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Просмотр по ссылке</title>
+<style>body{background:#f5f5f5;color:#272727;display:grid;place-items:center;min-height:100svh;margin:0;font:16px/145% system-ui}p{padding:24px;text-align:center}</style>
+</head><body><p>Для просмотра нужна полная ссылка</p>
+<script>
+async function openView(){
+  const hash=location.hash.slice(1);
+  if(!/^[a-f0-9]{64}$/.test(hash))return;
+  const status=document.querySelector('p');
+  status.textContent='Загружаем презентацию…';
+  try{
+    const key=await crypto.subtle.importKey('raw',Uint8Array.from(hash.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+    const response=await fetch('./content.bin',{referrerPolicy:'no-referrer'});
+    if(!response.ok)throw Error();
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    const zipped=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.subarray(12));
+    const stream=new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const html=await new Response(stream).text();
+    document.open();
+    document.write(html);
+    document.close();
+  }catch{
+    status.textContent='Не удалось открыть презентацию. Проверьте ссылку и обновите страницу.';
+  }
+}
+window.addEventListener('hashchange',openView);
+openView();
+</script></body></html>
