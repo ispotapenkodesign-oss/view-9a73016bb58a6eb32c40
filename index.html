@@ -8,16 +8,16 @@
 main{width:min(100%,352px);min-width:0;position:relative;margin-block:64px}
 h1{font-size:clamp(24px,7vw,30px);line-height:1.2;letter-spacing:-.04em;margin:0;text-align:center}
 form{margin-top:24px}
-label{display:grid;gap:8px;line-height:24px}
 input,button{display:block;width:100%;min-width:0;height:56px;font:inherit;border:0;border-radius:16px;padding:0 16px}
 input{font-size:20px;letter-spacing:.1em;background:white;color:inherit}
+input::placeholder{font-size:16px;letter-spacing:normal;color:#606b80;opacity:1}
 button{margin-top:16px;background:#2453ff;color:white;font-weight:600;cursor:pointer}
 button:disabled{opacity:.6;cursor:progress}
 p{margin:24px 0 0;text-align:center;font-size:14px;line-height:20px;color:#47536d}
 form:not([hidden])+p{position:absolute;inset:100% 0 auto}
 </style></head>
 <body><main><h1>Закрытый просмотр</h1>
-<form hidden><label>Пароль<input required type="password" autocomplete="current-password" inputmode="numeric"></label><button>Открыть презентацию</button></form>
+<form hidden><input required type="password" aria-label="Пароль" placeholder="Введите пароль" autocomplete="current-password" inputmode="numeric"><button>Открыть презентацию</button></form>
 <p role="status">Для просмотра нужна полная ссылка.</p></main>
 <script>
 (()=>{
